@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>CSC230 Semester Project</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#csc-230-semester-project"
+id="toc-csc-230-semester-project">CSC 230 Semester Project</a>
+<ul>
+<li><a href="#regular-expression-matcher"
+id="toc-regular-expression-matcher">Regular Expression Matcher</a></li>
+<li><a href="#rules-for-the-project"
+id="toc-rules-for-the-project">Rules for the Project</a></li>
+</ul></li>
+<li><a href="#requirements" id="toc-requirements">Requirements</a>
+<ul>
+<li><a href="#program-execution" id="toc-program-execution">Program
+Execution</a></li>
+<li><a href="#program-input" id="toc-program-input">Program
+Input</a></li>
+<li><a href="#program-output" id="toc-program-output">Program
+Output</a></li>
+<li><a href="#regular-expressions-patterns"
+id="toc-regular-expressions-patterns">Regular Expressions
+Patterns</a></li>
+<li><a href="#regular-expression-examples"
+id="toc-regular-expression-examples">Regular Expression
+Examples</a></li>
+<li><a href="#extra-credit-extended-regular-expression-syntax"
+id="toc-extra-credit-extended-regular-expression-syntax">Extra Credit,
+Extended Regular Expression Syntax</a></li>
+</ul></li>
+<li><a href="#design" id="toc-design">Design</a>
+<ul>
+<li><a href="#starter-and-source-code-organization"
+id="toc-starter-and-source-code-organization">Starter and Source Code
+Organization</a></li>
+<li><a href="#pattern-inheritance-hierarchy"
+id="toc-pattern-inheritance-hierarchy">Pattern Inheritance
+Hierarchy</a></li>
+<li><a href="#parsing" id="toc-parsing">Parsing</a></li>
+<li><a href="#matching-patterns" id="toc-matching-patterns">Matching
+Patterns</a></li>
+<li><a href="#insulation-and-simplified-commenting"
+id="toc-insulation-and-simplified-commenting">Insulation and Simplified
+Commenting</a></li>
+<li><a href="#build-automation" id="toc-build-automation">Build
+Automation</a></li>
+</ul></li>
+<li><a href="#testing" id="toc-testing">Testing</a>
+<ul>
+<li><a href="#automated-test-script"
+id="toc-automated-test-script">Automated Test Script</a></li>
+<li><a href="#testing-by-hand" id="toc-testing-by-hand">Testing by
+Hand</a></li>
+<li><a href="#testing-extra-credit"
+id="toc-testing-extra-credit">Testing Extra Credit</a></li>
+<li><a href="#memory-error-and-leaks"
+id="toc-memory-error-and-leaks">Memory Error and Leaks</a></li>
+<li><a href="#test-files" id="toc-test-files">Test Files</a></li>
+</ul></li>
+<li><a href="#grading" id="toc-grading">Grading</a></li>
+<li><a href="#getting-started" id="toc-getting-started">Getting
+Started</a>
+<ul>
+<li><a href="#clone-your-repository"
+id="toc-clone-your-repository">Clone your Repository</a></li>
+<li><a href="#unpack-the-starter-into-your-cloned-repo"
+id="toc-unpack-the-starter-into-your-cloned-repo">Unpack the starter
+into your cloned repo</a></li>
+<li><a href="#submission-instructions"
+id="toc-submission-instructions">Submission Instructions</a></li>
+<li><a href="#pushing-your-changes"
+id="toc-pushing-your-changes">Pushing your Changes</a></li>
+<li><a href="#checking-jenkins-feedback"
+id="toc-checking-jenkins-feedback">Checking Jenkins Feedback</a></li>
+<li><a href="#learning-outcomes" id="toc-learning-outcomes">Learning
+Outcomes</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="csc-230-semester-project">CSC 230 Semester Project</h1>
+<h2 id="regular-expression-matcher">Regular Expression Matcher</h2>
+<p>There’s a standard command-line utility named <code>grep</code>. It
+understands a little pattern language called <em>regular
+expressions</em> and can look for a given pattern in the lines of a
+file. There are a few different variants of <code>grep</code>, like
+<code>egrep</code> or <code>zgrep</code> that do the same kind of thing,
+but with slightly different behaviors.</p>
+<p>For this project, you’re going to be writing your own version of
+<code>grep</code> that we’ll call <code>ugrep</code>. You will be able
+to run the program, giving it a regular expression on the command line.
+It will then read lines of text from an input file or from standard
+input, printing out lines that match the pattern and highlighting the
+parts of each line that match the pattern.</p>
+<p>For example, the input-14 test uses the pattern <code>a(bc)*d</code>.
+This says to match any text containing an <code>a</code>, followed by
+any number of occurrences of <code>bc</code> (including zero
+occurrences), followed by <code>d</code>. The input file,
+<code>input-14.txt</code> contains the following lines. The first four
+of these match the pattern, since they contain a string that stats with
+<code>a</code>, followed by zero or more occurrences of <code>bc</code>,
+followed by <code>d</code>. The rest of the lines don’t match the
+pattern.</p>
+<pre><code>abcd
+ad abcdefghijk bcdefg
+abcbcbcbcd
+xyz abcd 123
+abbbbd
+accccd
+acbcbd
+xbcbcx
+a bc d</code></pre>
+<p>You can run the program as follows, giving it this pattern on the
+command line and reading input from standard input (redirected from the
+input-14.txt file). As output, it prints each input line that contains a
+match, with the matches highlighted in red.</p>
+<figure>
+<img src="example-1.png"
+alt="Sample execution with matches highlighted" />
+<figcaption aria-hidden="true">Sample execution with matches
+highlighted</figcaption>
+</figure>
+<p>Notice that we’re putting single quotes around the pattern. We’re
+going to need to do this for most patterns, since some of the special
+characters used in regular expressions are also special characters for
+the shell. Putting them in single quotes protects them from special
+interpretation by the shell.</p>
+<p>Our program will use a little inheritance hierarchy to implement a
+significant part of the regular expression syntax. This is a common way
+of describing and matching text patterns, available in lots of different
+shell commands and programming languages.</p>
+<p>You will be developing this project in the proj directory of your
+csc230 git repo, and, as usual, you’ll submit by pushing your changes up
+to the NCSU github repo before the due date.</p>
+<p>We’re providing you with a starter that includes lots of files to
+help you organize and test your program. See the <a
+href="#started">Getting Started</a> section for instructions on how to
+get the starter and unpack it into your repo.</p>
+<p>This project supports a number of our course objectives. See the <a
+href="#outcomes">Learning Outcomes</a> section for a list.</p>
+<h2 id="rules-for-the-project">Rules for the Project</h2>
+<p>You must complete this project individually. All code submitted for
+this assignment must be from the starter or written by you for this
+course. You are not permitted to use code that has been generated or
+obtained from sources other than course materials (class slides, the
+textbook, posted class examples), even if you modify this code before
+turning it in. If your editor is configured to write code for you (maybe
+using generative AI), you will need to disable these features while
+working on this assignment. If you’re unsure what’s permitted, you can
+have a look at the academic integrity guidelines in the course
+syllabus.</p>
+<p>For this project, you can use any material we’ve covered all
+semester, although you should only need material up to lecture 21, where
+we’re looking at how object-oriented techniques are implemented. Please
+don’t go find other resources for implementing your solution. This will
+help you to practice using the C language and library features we’ve
+covered in this class, and it will help to show that you wrote your own
+solution.</p>
+<p>In the requirements section, you’ll see an explanation of what the
+program is supposed to be able to do. In the design section, you’ll see
+some instructions for how your implementation is expected to work. Be
+sure you follow these rules. It’s not enough to just turn in a working
+program; your program has to follow the design constraints we’ve asked
+you to follow. For this assignment, we’re putting some constraints on
+the functions you’ll need to define, the data structures you’ll use and
+how you’re going to organize your code into components. Still, you will
+have lots of opportunities to design parts of your solution and to
+create additional functions to simplify your implementation.</p>
+<h1 id="requirements">Requirements</h1>
+<h2 id="program-execution">Program Execution</h2>
+<p>The <code>ugrep</code> program can be run with either one
+command-line argument or with two. Its first command-line argument is
+always the pattern it’s supposed to search for. An optional, second
+command-line argument gives the name of the file from which it’s
+supposed to read and match lines. If only one command-line argument is
+given, it will read and match lines from standard input. For example, if
+run as follows, the program will read lines from the file
+<code>test-11.txt</code> and print out those that match the pattern,
+<code>ab*c</code>:</p>
+<pre><code>$ ./ugrep &#39;ab*c&#39; test-11.txt</code></pre>
+<p>Run as follows, the program will expect input lines entered from the
+terminal:</p>
+<pre><code>$ ./ugrep &#39;ab*c&#39;</code></pre>
+<p>If the user attempts to run the program with invalid arguments (e.g.,
+too many or too few), it should print the following usage message to
+standard error and then exit with an exit status of
+<code>EXIT_FAILURE</code>.</p>
+<pre><code>usage: ugrep &lt;pattern&gt; [input-file.txt]</code></pre>
+<p>If the program is given an input file that it can’t open, it will
+print the following message to standard error (where
+<code>filename</code> is the name of the file it wasn’t able to open)
+and terminate with exit status, <code>EXIT_FAILURE</code>.</p>
+<pre><code> Can&#39;t open input file: filename</code></pre>
+<p>If the given pattern isn’t a valid regular expression, it will print
+the following message to standard error and exit with a status of
+<code>EXIT_FAILURE</code>. The program should try to open the input file
+before trying to parse the pattern, so if they’re both bad, it will just
+report the <code>Can't open input file</code> message.</p>
+<pre><code>Invalid pattern</code></pre>
+<h2 id="program-input">Program Input</h2>
+<p>After it’s started, <code>ugrep</code> just needs to read lines from
+its input until it reaches the end-of-file. It needs to be able to
+handle input lines of up to 100 characters in length (not counting the
+newline character at the end of each input line). If the program
+encounters a line that’s too long, it should print the following message
+to standard error and terminate with an exit status of
+<code>EXIT_FAILURE</code>. If this happens, the program will have
+already printed output for all previous input lines.</p>
+<pre><code>Input line too long</code></pre>
+<h2 id="program-output">Program Output</h2>
+<p>The program should print to standard output any line that contains a
+match for the pattern, and omit lines that don’t contain a match.</p>
+<p>For each line containing a match of the pattern, the program should
+highlight the matching portions by printing all characters that are part
+of a match in red. There may be multiple matches for each input line,
+and there may even be some individual characters that are part of
+multiple matches. Any character that’s part of any match will need to be
+printed in red.</p>
+<p>To change the text color, you’ll use what’s called an ANSI escape
+sequence. This is a way of getting the terminal to do something special
+by sending it a special sequence of characters. Printing the sequence of
+characters, ESC (ASCII code 27 in decimal), ‘[’, ‘3’, ‘1’ then ‘m’
+switches the text color to red (that’s character codes 0x1B, 0x5B, 0x33,
+0x31, 0x6D). Printing, ESC, ‘[’, ‘0’, ‘m’ (character codes 0x1B, 0x5B
+0x30, 0x6D), will return the print color to the default. You just need
+to print these escape sequences around any text that needs to be red in
+the output, and your output should look like what we’re expecting.</p>
+<p>If multiple consecutive characters need to be highlighted, just
+change the color to red before the first character and back to the
+default after the last one (as opposed to changing to red and back to
+the default before and after each highlighted character). This won’t
+make a difference in how your output looks, but it will make sure your
+output matches the expected output.</p>
+<h2 id="regular-expressions-patterns">Regular Expressions Patterns</h2>
+<p>In the regular expression syntax, a pattern consists of ordinary
+characters (like ‘a’ and ‘5’) that just match occurrences of themselves.
+A pattern can also contain metacharacters that match things other than
+themselves. The metacharacters help to control how the regular
+expression is parsed, or they determine how other parts of the
+expression behave. A pattern can be:</p>
+<ul>
+<li><p>An ordinary character, any printable character other than newline
+and characters in the set <code>.^$*?+|()[{</code>.<br />
+An ordinary character matches any occurrence of itself, anywhere in the
+string. For example, the pattern <code>a</code> will match the ‘a’ in
+string “abc”, “cba” or three places in “xxxaaayyy”, but nothing in
+“xyz”.</p></li>
+<li><p>The <code>.</code> symbol.<br />
+This metacharacter matches a single occurrence of any character. So, the
+pattern <code>.</code> will match every character in the string “abc”,
+“xyz” or even “.”, but it won’t match the empty string.</p></li>
+<li><p>The start anchor, <code>^</code>.<br />
+This metacharacter matches the start of the line, a location right
+before the first character on the line. This can be used to describe
+patterns that will only match things at the beginning of the
+line.</p></li>
+<li><p>The end anchor, <code>$</code>.<br />
+This metacharacter matches the end of the line, a location right after
+the last character on the line. This can be used to make patterns that
+only match things at the end of the line, or used along with
+<code>^</code>, to make patterns that have to match everything on the
+line.</p></li>
+<li><p>A character class, a sequence of characters inside square
+brackets (not including the character <code>]</code> or newline).<br />
+This matches any one character given in the sequence. For example, the
+pattern <code>[abc]</code> will match any one occurrence of the letter
+<code>a</code> or the letter <code>b</code> or the letter
+<code>c</code>. This gives us a way of matching characters from just
+about any set we need, like the set of decimal digits,
+<code>[0123456789]</code>, and, since just about any character can
+appear inside square brackets, it gives us a … umm … clever way to
+literally match symbols that would otherwise be interpreted as
+metacharacters, like <code>[.]</code> or <code>[$]</code>. It’s OK for
+for the same character to be given more than once when defining a
+character class (e.g., <code>[aabc]</code>); there’s no good reason to
+do this, but it doesn’t make the pattern invalid.</p></li>
+<li><p>Any pattern inside parentheses.<br />
+As with mathematical expressions, we can use parentheses to control how
+a regular expression is parsed. Although it uses building blocks from
+later in this list, a simple example would be <code>ab*</code> which
+would match an occurrence of <code>a</code> followed by any number of
+repeated occurrences of <code>b</code>, while <code>(ab)*</code> would
+match any number of repeated occurrences of ‘ab’.</p></li>
+<li><p>A pattern, <em>p</em>, followed by <code>*</code>.<br />
+This will match zero or more consecutive occurrences of anything
+<em>p</em> matches. For example, <code>b*</code> would match the middle
+of the strings “abc”, “abbbc” or even “ac” (zero occurrences of b, so,
+by itself, <code>b*</code> isn’t particularly useful).</p></li>
+<li><p>A pattern, <em>p</em>, followed by <code>+</code>.<br />
+This will match one or more consecutive occurrences of anything
+<em>p</em> matches.</p></li>
+<li><p>A pattern, <em>p</em>, followed by <code>?</code>.<br />
+This will match zero or one occurrences of anything <em>p</em> matches,
+so a pattern followed by a question mark is like an optional match in a
+pattern.</p></li>
+<li><p>Any two consecutive patterns, <em>p1</em> and <em>p2</em>.<br />
+This represents concatenation, and matches anything that can be matched
+by <em>p1</em> followed immediately by anything that matches
+<em>p2</em>. For example, <code>[ab][cd]</code> matches “ac”, “ad”, “bc”
+or “bd”.</p></li>
+<li><p>Any two patterns, <em>p1</em> and <em>p2</em> separated by
+<code>|</code>.<br />
+This is called alternation; it matches anything matched by either
+<em>p1</em> or <em>p2</em>. So, “cat|dog” will match “cat” or
+“dog”.</p></li>
+</ul>
+<p>The description above is inductive; it describes how to make the
+smallest regular expressions (the base cases), then how these can be
+combined into more complex regular expressions. This is how regular
+expressions (or programming languages) are normally described, starting
+with small bits of syntax and then showing how it can be composed.
+Anything that’s inconsistent with the description above (e.g.,
+<code>*</code> or <code>[abc</code>) would be considered an invalid
+pattern.</p>
+<p>The description above is also ordered by precedence. Everything from
+ordinary symbols up to parentheses is at the highest level of
+precedence. The repetition operators, <code>*</code>, <code>+</code> and
+<code>?</code> are at the next highest level. Concatenation is at the
+next highest level and alternation is at the lowest precedence. Later,
+when we talk about building the parser for regular expressions, we’ll
+need to keep our parsing code organized so it respects the precedence
+described here.</p>
+<p>If you’re unfamiliar with regular expressions, you’ll find a lot of
+useful resources online to help you understand the syntax and what it
+means. The <a
+href="https://en.wikipedia.org/wiki/Regular_expression">Wikipedia
+page</a> for regular expressions is fairly extensive. If you use outside
+resources like this to supplement your understanding of regular
+expressions, keep in mind that we’re implementing a subset of what most
+tools support, and there are a few thing that we’re doing slightly
+differently. Try to use the description above as a guide for what your
+program is actually expected to do.</p>
+<h2 id="regular-expression-examples">Regular Expression Examples</h2>
+<p>This section describes a few examples of regular expressions, some
+straightforward and some that might be considered tricky or special
+cases. As we run into situations that seem non-obvious or that require
+additional explanation, we can extend this list of examples.</p>
+<ul>
+<li><p><code>[ABCDEFGHIJKLMNOPQRSTUVWXYZ][abcdefghijklmnopqrstuvwxyz]+</code><br />
+This would match any capitalized word, like “David” or “Knoxville”, but
+it wouldn’t match single-character words, like “I” or words in all caps
+like “NASA”.</p></li>
+<li><p><code>^[abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ ]+$</code><br />
+This would match non-empty lines consisting of only letters and
+spaces.</p></li>
+<li><p><code>[0123456789]+</code><br />
+This would match any decimal integer.</p></li>
+<li><p><code>[0123456789]+[.][0123456789]+</code><br />
+This would match any real number, given with a whole number and a
+fractional part.</p></li>
+<li><p><code>[0123456789]+?[.][0123456789]+</code><br />
+This would match any real number, with an optional whole number part, so
+it could match 3.14 and .14. We could have done this with <code>*</code>
+instead of <code>+?</code>, but I wanted to show that you can stack up
+uses of the repetition metacharacters, since they work for any pattern,
+even patterns that already use repetition.</p></li>
+<li><p><code>^a</code><br />
+This pattern would match the start of the line, followed by the
+character ‘a’, so it would match any line starting with <code>a</code>,
+like “a” or “abc”.</p></li>
+<li><p><code>^$</code><br />
+This would only match empty lines.</p></li>
+<li><p><code>^..........$</code><br />
+This would only match lines containing exactly 10 characters.</p></li>
+<li><p><code>^^a</code><br />
+This pattern would also match any line starting with <code>a</code>. The
+first <code>^</code> matches the start of the line, but it doesn’t match
+any actual characters, so the second <code>^</code> can still match the
+start of the line. After matching the first <code>^</code>, you’re still
+at the start of the line, so the second ‘^’ can still match. Compare
+this to the next example.</p></li>
+<li><p><code>.^</code><br />
+In our program, this would never match any lines. The start-of-line
+anchor couldn’t match anything that came after a symbol. It’s still a
+valid pattern, since we can parse it, but it couldn’t match
+anything.</p></li>
+<li><p><code>^*a</code><br />
+This is a stupid pattern. Putting the * after the <code>^</code> will
+match any number of occurrences of the start-of-line, including zero
+occurrences. So, this will match any line that contains an
+<code>a</code> anywhere, not necessarily at the start.</p></li>
+<li><p><code>$^$^$^</code><br />
+It might seem like this would never match anything, but there’s one case
+where it will match. Think about it for a moment (if you want to). It’s
+an empty line. For an empty line, the start and end location are the
+same, so any sequence of <code>^</code> and <code>$</code> will match
+it.</p></li>
+</ul>
+<p>Although some of these examples might seem like special cases, I
+don’t think I had to do anything special in my program to handle any of
+them. The technique I used for matching patterns (described in the
+design section) took care of all these situations automatically.</p>
+<h2 id="extra-credit-extended-regular-expression-syntax">Extra Credit,
+Extended Regular Expression Syntax</h2>
+<p>For this assignment, we’ve simplified some parts of the regular
+expression syntax, to make things a little easier. If you’d like some
+extra credit, you can support a more flexible syntax for character
+classes and the repetition operation.</p>
+<p>Often, character classes support a more flexible syntax. For 8 points
+of <strong>extra credit</strong>, have your character classes support
+the following:</p>
+<ul>
+<li><p>Putting a <code>^</code> at the start of a non-empty character
+class inverts it, causing it to match any character other than those
+specified in the character class. For example, <code>[^abc]</code> will
+match any character other than <code>a</code>, <code>b</code> or
+<code>c</code>. To get the inverse behavior, something has to follow the
+<code>^</code>. The pattern <code>[^]</code> should just match the
+symbol <code>^</code> literally (it looks like this is a little
+different from what some sandard regular expression libraries
+do).</p></li>
+<li><p>Putting a <code>-</code> between two characters, like
+c<sub>1</sub>-c<sub>2</sub> in the character class is a short-hand
+notation for all character codes for characters from c<sub>1</sub> up to
+and including c<sub>2</sub>. If the character code for c<sub>1</sub> is
+greater than the code for c<sub>2</sub>, the pattern is invalid, (so,
+you should handle <code>a-z</code> but not <code>z-a</code>). If the -
+occurs at the start or end of the character class (or right after the
+initial <code>^</code>), it should be interpreted literally. So,
+<code>[^a-z]</code> will match anything that’s not a lower-case letter,
+but the pattern <code>[a-]</code> will just match <code>a</code> and
+<code>-</code>, the pattern <code>[-z]</code> will just match a
+<code>-</code> and a <code>z</code>, and the pattern <code>[^-z]</code>
+will match anything other than a <code>-</code> and a <code>z</code>.
+It’s OK to have multiple ranges in a character class, so
+<code>[0-9a-zA-Z]</code> should match any letter or decimal
+digit.</p></li>
+</ul>
+<p>Regular expressions often support a more flexibility repetition
+syntax in addition to the one required for this assignment. For 8 points
+of <strong>extra credit</strong>, support patterns of the form:</p>
+<ul>
+<li><p>A pattern <em>p</em> followed by <code>{n,m}</code>, where
+<code>n</code> an <code>m</code> are decimal integers.<br />
+This matches between <code>n</code> and <code>m</code> consecutive
+occurrences of patterns matched by <em>p</em> (inclusive). So,
+<code>[ab]{5,10}</code> will match any sequence of <code>a</code> and
+<code>b</code> characters between 5 and 10 characters long. If
+<code>n</code> is larger than <code>m</code>, the pattern should be
+considered invalid.</p></li>
+<li><p>A pattern <em>p</em> followed by <code>{,m}</code>.<br />
+This matches between zero and <code>m</code> occurrences of anything
+matched by <em>p</em>.</p></li>
+<li><p>A pattern <em>p</em> followed by <code>{n,}</code>.<br />
+This matches <code>n</code> or more occurrences of anything matched by
+<em>p</em>.</p></li>
+</ul>
+<p>In this repetition syntax, a pattern would be considered invalid if
+the value of <code>n</code> was greater than the value of <code>m</code>
+(e.g., <code>{5,3}</code>), or if the strings given for <code>n</code>
+and <code>m</code> were non-empty but not legal integer values (e.g.,
+<code>{abc,xyz}</code>).</p>
+<h1 id="design">Design</h1>
+<p>There are a few different ways we could write code for regular
+expressions. For this project, we’ve tried to choose a technique that’s
+not too difficult to implement and that can be easily extended with an
+inheritance hierarchy.</p>
+<h2 id="starter-and-source-code-organization">Starter and Source Code
+Organization</h2>
+<p>This starter for this project is organized into three components:</p>
+<ul>
+<li><p><code>pattern.c</code> / <code>pattern.h</code><br />
+The pattern component implements the inheritance hierarchy used for
+regular expressions. It defines the abstract superclass for a Pattern as
+well as different concrete subclasses for represent various parts of
+regular expression syntax.<br />
+The starter includes a partial implementaton for the pattern component.
+It defines the pattern superclass, along with a few functions that serve
+as methods for the class. It also includes concrete implementations of
+pattern for matching ordinary symbols (LiteralPattern) and for matching
+concatenated patterns (BinaryPattern). As you add support for different
+regular expression syntax, you’ll create new struct and function
+definitions in the pattern implementation file, exposing prototypes (and
+comments) for their constructors in the header.</p></li>
+<li><p><code>parse.c</code> / <code>parse.h</code><br />
+The parse component parses the text of a regular expression and turns it
+into a collection of Pattern objects that represent it.<br />
+The starter includes a partial implementation of this component. It has
+all the parsing functions you’ll need, but you’ll have to add code
+inside these functions to be able to parse all the building blocks of
+pattern syntax.</p></li>
+<li><p><code>ugrep.c</code><br />
+This component contains the main() function. It’s responsible for
+handling command-line arguments, using the parser to build a
+representation for the regular expression, reading input lines, using
+the Pattern representation to find places where the pattern matches part
+of an input line, and printing out the lines with the matches
+highlighted in red.<br />
+In the starter, the main function contains some sample code to show how
+to parse and use regular expressions. This sample code is written with
+some hard-coded regular expressions and strings. As you complete your
+implementation, you’ll probably delete most of the code and replace it
+with your own code.</p></li>
+</ul>
+<h2 id="pattern-inheritance-hierarchy">Pattern Inheritance
+Hierarchy</h2>
+<p>We’re going to implement an inheritance hierarchy for patterns, with
+different subclasses for different types of patterns. We’ll do this the
+way we talked about in class (lecture 21). For each type of class we
+need, we’ll define a struct to hold its fields. For a method, we’ll just
+define a regular C function that takes a pointer to this struct as its
+first parameter. For a method we need to be able to override, we’ll
+store a function pointer inside the struct, pointing to the right
+version of that method for itself.</p>
+<p>The superclass, Pattern has already been implemented for you. It just
+contains pointer to two functions you can call for patterns. The match
+function is used to find places where the pattern matches a given
+string. The delete function is for freeing the memory for the pattern
+(and recursively freeing any sub-patterns it contains).</p>
+<figure>
+<img src="subclass.png" alt="Organization of a Pattern subclass" />
+<figcaption aria-hidden="true">Organization of a Pattern
+subclass</figcaption>
+</figure>
+<p>Like we did in class, we’ll make subclasses of Pattern by making
+structs that start with the same layout of fields in memory, including
+any function pointers. After these common fields, the subclass can add
+any additional fields it needs. Code that’s made to work with the
+superclass, Pattern, will be able to use the common fields without
+worrying about what comes afterward in memory. Code that’s specific to a
+subclass can cast a Pattern pointer to a more specific type and then
+access the fields specific to the particular subclass.</p>
+<p>You’ll need to implement some additional Pattern subclasses to finish
+the application. You can decide for yourself what they should contain
+and what you want to name them. In your completed implementation, you
+need to have at least <strong>two additional struct types</strong> used
+for implementing subclasses of Pattern. You can probably re-use some
+types to match multiple kinds of regular expressions; some of them could
+be easily adapted to do multiple jobs by just changing the function
+pointed to by the match field.</p>
+<p>As you define new types of Patterns, define any new structs you need
+inside the pattern.c file (not in the header). Client code won’t
+actually need to know the specific types you’re using to represent
+different kinds of patterns. Whenever client code uses a Pattern, it
+will use it via the Pattern superclass. For the few pattern types
+defined in the starter, you can see this is how their representation is
+already defined.</p>
+<h2 id="parsing">Parsing</h2>
+<p>The starter includes some of the code you’ll need for parsing the
+regular expression given on the command line. It’s a typical recursive
+descent parser. It starts with a function to parse the lowest-precedence
+parts of a regular expression, multiple smaller regular expressions
+connected with alternation (vertical bar). This calls a function to take
+care of the next-lowest precedence, concatenation. At the bottom,
+parseAtomicExpression() takes care of the highest-precedence syntax,
+ordinary symbols, anchors, character classes and regular expressions
+inside parentheses.</p>
+<figure>
+<img src="calltree.png"
+alt="Functions for parsing regular expressions" />
+<figcaption aria-hidden="true">Functions for parsing regular
+expressions</figcaption>
+</figure>
+<p>The dashed arrow in the figure above shows how you’ll handle
+parentheses. While you’re parsing an atomic expression, you may
+encounter an opening parentheses. You need to parse everything inside
+the parentheses, up to the matching closing parentheses. Of course, any
+regular expression could be inside the parentheses, including any of the
+operators. So, to parse what’s inside the parentheses, we’ll just
+recursively call the parser, starting over at the top parser function,
+parseAlternation(). After that function has parsed everything inside the
+parentheses (with the help of the other parsing functions), it will
+return and parseAlternation() can just skip past the matching closing
+parentheses (I guess it needs to at least check to make sure there is a
+matching closing parenthesis; otherwise the pattern would be
+invalid).</p>
+<p>The parser in the starter is incomplete. It has the four parsing
+functions shown above, and it knows how to parse ordinary symbols and
+concatenation. You’ll need to add code to most of the parsing functions
+to get it to parse all the types of regular expressions we want to
+support.</p>
+<p>The job of the parser is to build a tree of Pattern objects
+representing the regular expression you’ve parsed. Your
+<code>pattern</code> component will actually implement these objects,
+exposing just a constructor for each type of object. You get to decide
+what object types you’re going to use, but the following figure shows
+how you might parse an expression like “ab+c”. At the leaves, we have
+instances of LiteralPattern for matching occurrences of <code>a</code>,
+<code>b</code> and <code>c</code>. As the parent of the middle
+LiteralPattern, I’ve drawn an object, RepetitionPattern, responsible for
+handling the <code>+</code> operator by matching one or more occurrences
+of its sub-pattern <code>b</code>. I put the word “maybe” above this
+object because that particular object is your job to design. It makes
+sense to me to have a type of pattern for handling repetition (that’s
+what I did), but maybe you’ll think of a different way.</p>
+<figure>
+<img src="tree.png" alt="Representation for the pattern, “ab+c”" />
+<figcaption aria-hidden="true">Representation for the pattern,
+“ab+c”</figcaption>
+</figure>
+<p>Higher in the tree, we have instances of BinaryPattern, used to
+handle concatenation of subpatterns. This type of object and the code to
+parse it is already provided for you in the starter. In the picture, the
+lower instance of BinaryPattern keeps up with the “ab+” part of the
+pattern (because “a” is concatenated with “b+”), and the top one
+represents the entire pattern (the concatenation of “ab+” with “c”).</p>
+<h2 id="matching-patterns">Matching Patterns</h2>
+<p>Once the parser has built a tree of objects representing a pattern,
+you can use the match function on that pattern to (recursively) figure
+out all the places where the pattern matches a given string. As a
+parameter, this function takes a 2D boolean array that we’ll call the
+<em>match table</em>. Before calling match, the caller needs to allocate
+this table so that it’s one row taller than the the number of characters
+in the given string and one column wider. So, for example, if we’re
+looking for matches in a string “testing”, then we would need to pass in
+a match table with 8 rows and 8 columns to the match function. The match
+table has an element for all substrings of the given string. We’ll think
+of element <code>table[ i ][ j ]</code> as representing the substring
+going from character <em>i</em> up to but not including character
+<em>j</em>. So, for the example “testing”, <code>table[ 0 ][ 2 ]</code>
+represents the “te” string at the start, the element
+<code>table[ 4 ][ 7 ]</code> represents the “ing” at the end and
+<em>table[ 2 ][ 2 }</em> represents the empty string between the “s” and
+the “t”.</p>
+<p>The match table’s shape is always square, but we only need the
+elements on or above the diagonal. An element like
+<code>table[ 3 ][ 6 ]</code> represents a substring containing
+characters at index 3, 4 and 5, but <code>table[ 6 ][ 3 ]</code> doesn’t
+represent any substring that’s useful to us.</p>
+<p>It might be silly to have a way representing all the empty substrings
+between consecutive characters, but that’s going to turn out to be
+useful. For matching the start anchor for example, it only matches the
+start of the string, the location right before the first character. Our
+match table has an element for that, it’s <em>table[ 0 ][ 0 ]</em>.</p>
+<p>Initially, all the elements of the match table should be set to
+<strong>false</strong>. It’s the job of a symbols match function to fill
+in <strong>true</strong> for all of the substrings it can match. For
+example, if you had a pattern like <code>a+</code> and the current
+string was “baabab”, then the pattern should set
+<code>table[ 1 ][ 2 ]</code> to true, along with
+<code>table[ 2 ][ 3 ]</code>, <code>table[ 1 ][ 3 ]</code> and
+<code>table[ 4 ][ 5 ]</code>. These elements of the match table
+correspond to the substrings of “baabab” consisting of one or more ‘a’
+characters. For example, <code>table[ 1 ][ 3 ]</code> corresponds to the
+“aa” substring near the start, it starts at character 1 and ends right
+before character 3.</p>
+<p>Using a match table for each pattern makes it easy to find all the
+matches for larger, composite patterns based on the places where their
+sub-patterns match the input. For composite patterns that contain
+smaller, sub-patterns, they’ll first call the match() method on their
+sub-patterns. Then, once a Pattern knows where all its sub-patterns can
+match parts of the current string, that pattern can determine where it
+matches parts of the string. For example, imagine we have the pattern
+<code>ab+</code>. It’s a composite of the smaller patterns,
+<code>a</code> and <code>b+</code>(which is, itself a composite of
+<code>b</code> with a repetition operator). If this this pattern has to
+find its matches in the input string “baabba”, its match function will
+ask the <code>a</code> pattern to locate all of its occurrences and it
+will ask <code>b+</code> to find all of its occurrences (so, a match
+function might need to create other, temporary match tables to use when
+it calls match on its sub-patterns). These two patterns will build the
+following match tables, showing where they occur in this string.</p>
+<figure>
+<img src="tables-1.png" alt="Match tables for input string “baabba”" />
+<figcaption aria-hidden="true">Match tables for input string
+“baabba”</figcaption>
+</figure>
+<p>In these tables, you can see that there are three matches for the
+<code>a</code> pattern and four matches for the <code>b+</code> pattern
+(three length-1 matches for the three occurrences of ‘b’, and one more
+length-2 match for the “bb” substring).</p>
+<p>Given these two tables for the matches of its sub-patterns, the match
+function for <code>ab+</code> can find all places where it matches a
+substring from “baabba”. The <code>ab+</code> pattern is just the
+concatenation of the <code>a</code> pattern and the <code>b+</code>
+pattern, so its match function just needs to find places where there’s a
+match of <code>a</code> followed by a match of <code>b+</code>. This
+only happens in two places; <code>a</code> has a match from character 2
+up to (but not including) 3, and <code>b+</code> has a match from
+character 3 up to (but not including) 5. So, their concatenation has a
+match from character 2 up to 5. There’s also a shorter match that
+concatenates the same match for <code>a</code> with the one-character
+match of <code>b+</code> starting at index 3.</p>
+<figure>
+<img src="tables-2.png"
+alt="Match table for composite pattern on string “baabba”" />
+<figcaption aria-hidden="true">Match table for composite pattern on
+string “baabba”</figcaption>
+</figure>
+<p>Completing this project will require implementing pattern subclasses
+for each part of the regular expression syntax, along with their match
+functions. Some of these (like <code>.</code>) are really easy to
+implement. Others (like ’*’ and ‘+’) are a little more difficult. As you
+complete your implementation, I’d start with the easy ones, debug your
+program and check for leaks or other memory errors, then move on to the
+next one.</p>
+<h2 id="insulation-and-simplified-commenting">Insulation and Simplified
+Commenting</h2>
+<p>Notice that the header file for pattern only exposes the constructors
+for various types of patterns. It doesn’t expose the functions that
+implement their methods or the struct types used to represent them. In
+fact, these functions are all marked static in the pattern
+implementation file, so client code couldn’t access them if it wanted
+to. This practice is called <em>insulation</em>. Client code can use
+these functions and the structs used to implement Pattern subclasses,
+but only via one of their function pointers. It doesn’t matter for this
+project, but insulation would make it possible to change how these
+subclasses are implemented without breaking or even recompiling client
+code. This is an important technique if you’re writing something like a
+dynamically linked library, where you may want to change the library
+version without having to rebuild the applications that use it.</p>
+<p>As you can see from the starter, the comments on functions like
+matchLiteralPattern() and destroyBinaryPattern() are minimal; they just
+say that these are implementing a particular method for a particular
+type of pattern. You can continue this practice in your own
+implementation (for static functions that are just used to implement
+methods). The thinking here is that the job of these functions is
+already documented elsewhere. The class they work for should be
+documented with its struct definition, and the job of the method itself
+is already documented for you in the definition of the Pattern
+superclass.</p>
+<h2 id="build-automation">Build Automation</h2>
+<p>As in previous assignments, you get to create your own Makefile for
+this assignment. The default rule should build the <code>ugrep</code>
+target, using separate compile and link steps for building the
+executable. It should have a clean rule to delete the <code>ugrep</code>
+executable and any temporary files that could be easily re-created by
+rebuilding the program. The automated test script depends on your
+Makefile having a clean rule and a default target that builds the
+<code>ugrep</code> executable.</p>
+<p>As in recent assignments, include the “-Wall” and “-std=c99” compile
+flags, along with “-g” to help with debugging.</p>
+<h1 id="testing">Testing</h1>
+<h2 id="automated-test-script">Automated Test Script</h2>
+<p>The starter includes a test script, along with lots of test input
+files and expected outputs. When we grade your program, we’ll test it
+with this script, along with a few other tests we’re not giving you. To
+run the automated test script, you should be able to enter the
+following:</p>
+<pre><code>$ chmod +x stest.sh # probably just need to do this once
+$ ./stest.sh</code></pre>
+<p>As with previous test scripts, this one reports how it’s running your
+program for each test. This should help you to see how to try out your
+program on any specific tests you’re having trouble with, to figure out
+what’s going wrong.</p>
+<h2 id="testing-by-hand">Testing by Hand</h2>
+<p>If your program is failing on a test case, you can try out just that
+one by hand. For a successful test, like test 12, you can run it
+like:</p>
+<pre><code>$ ./ugrep &#39;ab+c&#39; input-12.txt &gt;| output.txt
+$ echo $?
+0
+$ diff output.txt expected-12.txt</code></pre>
+<p>Since your program has to use escape sequences to change the text
+color, diff may not do a good job showing where your output is different
+from the expected output, especially if it’s just a problem with the
+highlighting. It might be helpful to just take a quick look at your
+actual program output vs the expected output.</p>
+<pre><code># See what my output looks like
+$ ./ugrep &#39;ab+c&#39; input-12.txt
+... program-output ...
+
+# See what the expected output looks like
+$ cat expected-12.txt
+... expected-output ...</code></pre>
+<p>If the the problem with your program’s output is a problem with
+whitespace or the ANSI escape sequences used to change the text color,
+you may want to compare output using hexdump, to see exactly what’s in
+your program’s output vs the expected output.</p>
+<pre><code># See what my output looks like in hexadecimal
+$ ./ugrep &#39;ab+c&#39; input-12.txt | hexdump -C
+... program-output ...
+
+# See what the expected output looks like.
+$ hexdump -C expected-12.txt
+... expected-output ...</code></pre>
+<p>For unsuccessful test cases, your program should exit with a status
+of 1 and print the particular error message we’re expecting. To try out
+test case 17:</p>
+<pre><code>$ ./ugrep &#39;*&#39; input-17.txt 2&gt;| stderr.txt
+$ echo $?
+1
+$ diff stderr.txt stderr-17.txt</code></pre>
+<h2 id="testing-extra-credit">Testing Extra Credit</h2>
+<p>We’re providing an archive <a
+href="proj-extra.tgz">proj-extra.tgz</a> containing about a dozen
+additional test cases for the extra credit parts of the assignment. It
+also has a separate test script, <code>ectest.sh</code> to run these
+tests and report on how they did.</p>
+<h2 id="memory-error-and-leaks">Memory Error and Leaks</h2>
+<p>On successful test cases, your program is expected to free all of the
+dynamically allocated memory it allocates and close any files it opens.
+When your program exits unsuccessfully, this isn’t required (since you
+may be exiting from within a deeply nested sequence of function calls
+and you may not have access to all resources you’ve allocated).</p>
+<p>Although it’s not part of an automated test, we encourage you to try
+out your executable with valgrind. We certainly will when we’re grading
+your work. Any leaked memory, use of uninitialized memory or access to
+memory outside the range of an allocated block will cost you some
+points. Valgrind can help you find these errors before we do.</p>
+<p>The compile instructions above include the <code>-g</code> flag when
+building your program. This will help valgrind give more useful reports
+of where it sees errors. To get valgrind to check for memory errors,
+including leaks, you can run your program like this:</p>
+<pre><code>$ valgrind --tool=memcheck --leak-check=full ./ugrep &#39;a[bcdef]g&#39; input-09.txt
+-lots of valgrind output deleted-</code></pre>
+<p>With different options, you can get valgrind to check for file leaks
+instead:</p>
+<pre><code>$ valgrind --track-fds=yes ./ugrep &#39;a[bcdef]g&#39; input-09.txt
+-lots of valgrind output deleted-</code></pre>
+<h2 id="test-files">Test Files</h2>
+<p>The starter includes a system test script, <code>stest.sh</code>, and
+several input and expected output files to help you make sure your
+program is behaving correctly. Here’s a summary what each of the test
+cases tries to do:</p>
+<ol type="1">
+<li><p>Matching the pattern, <code>w</code> on a single-line file that
+doesn’t contain any occurrences of the letter ‘w’, so the program should
+not output anything for this case. The starter includes support for
+literal characters in a pattern, so this</p></li>
+<li><p>Matching the pattern, <code>h</code> on a single-line file that
+has one copy of the letter h, so it should print out the line, with the
+letter ‘h’ colored in red. To pass this test, you’ll need to add support
+for printing lines of text that match the pattern, and for highlighting
+portions of each line that match the pattern.</p></li>
+<li><p>Matching the pattern, <code>c</code> against a multi-line file,
+with four occurrences of the letter c. To pass this test, you’ll need to
+be able to read all the lines from the input file.</p></li>
+<li><p>Matching the pattern, <code>abc</code>, a simple test for
+concatenation. The starter includes support for patterns with
+concatenation, so this should also be easy to get working.</p></li>
+<li><p>Matching the pattern, <code>a.c</code>, a simple test for the ‘.’
+pattern, which you get to implement.</p></li>
+<li><p>Matching the pattern, <code>a..c</code>. This doesn’t test any
+new types of patterns, but it reads input from stdin, rather than a file
+given on the command line.</p></li>
+<li><p>Matching the pattern, <code>^123</code>, which should only match
+strings where 123 shows up at the start of a line.</p></li>
+<li><p>Matching the pattern, <code>wxyz$</code>, which should only match
+strings where wxyz shows up at the end of a line.</p></li>
+<li><p>Matching the pattern, <code>a[bcdef]g</code>, a simple test of
+character classes.</p></li>
+<li><p>Matching the pattern, <code>abc|def|ghi</code>, a simple test of
+alternation.</p></li>
+<li><p>Matching the pattern, <code>ab*c</code>, a simple test of
+repetition with ’*’.</p></li>
+<li><p>Matching the pattern, <code>ab+c</code>, a simple test of
+repetition with ‘+’.</p></li>
+<li><p>Matching the pattern, <code>ab?c</code>, a simple test of
+repetition with ‘?’.</p></li>
+<li><p>Matching the pattern, <code>a(bc)*d</code>, a test for using
+parentheses to control precedence.</p></li>
+<li><p>Matches a larger pattern, ‘^Your (license|application|program)
+has been (revoked|accepted|tested)!$’.</p></li>
+<li><p>Uses a pattern that matches real-number constants like
+3.14.</p></li>
+<li><p>This unsuccessful test has an invalid pattern, just a
+<code>*</code>.</p></li>
+<li><p>This unsuccessful test has an invalid pattern, with an opening
+<code>[</code> but no closing one.</p></li>
+<li><p>This unsuccessful test tries to read from an input file that
+doesn’t exit.</p></li>
+<li><p>This unsuccessful test runs the program with too many
+command-line arguments.</p></li>
+<li><p>This unsuccessful test has an input line that’s too
+long.</p></li>
+</ol>
+<h1 id="grading">Grading</h1>
+<p>We’ll be grading your project by making sure it builds cleanly, runs
+correctly on all our test cases (including some we’re not giving out),
+follows the required design and adheres to the style guide.</p>
+<ul>
+<li>Working makefile: <strong>5 points</strong></li>
+<li>Program compiles cleanly on the common platform: <strong>10
+points</strong></li>
+<li>The interpreter behaves correctly on all test cases: <strong>80
+points</strong></li>
+<li>Follows the style guide: <strong>20 points</strong></li>
+<li>Extended syntax for character classes: up to 8 points of
+<strong>extra credit</strong></li>
+<li>Extended syntax for repetition: up to 8 points of <strong>extra
+credit</strong></li>
+<li>Potential Deductions:
+<ul>
+<li>Up to <strong>-50 percent</strong> for not following the required
+design.</li>
+<li>Up to <strong>-30 percent</strong> for failing to submit required
+files or submitting files with the wrong name.</li>
+<li>Up to <strong>-30 percent</strong> for exhibiting memory leaks, file
+leaks or other memory errors detectable by valgrind.</li>
+<li>Up to <strong>-10 percent</strong> penalty on the completed project
+for late submission within 24 hours.</li>
+<li>Up to <strong>-20 percent</strong> penalty on the completed project
+for late submission within 48 hours.</li>
+</ul></li>
+</ul>
+<p><a name="started"></p>
+<h1 id="getting-started">Getting Started</h1>
+<h2 id="clone-your-repository">Clone your Repository</h2>
+<p>You should have already cloned your assigned NCSU github repo when
+you were working on project 2. If you haven’t done this yet, go back to
+the assignment for <a
+href="https://pages.github.ncsu.edu/engr-csc230-staff/web/hw/hw2/hw2.html">Homework
+2</a> and follow the instructions for for cloning your repo.</p>
+<h2 id="unpack-the-starter-into-your-cloned-repo">Unpack the starter
+into your cloned repo</h2>
+<p>You will need to copy and unpack the project starter. We’re providing
+this file as a compressed tar archive, <a
+href="proj-starter.tgz">proj-starter.tgz</a>. You can get a copy of the
+starter by using the link in this document, or you can follow the
+instructions below to unpack it directly from our shared copy on the EOS
+Linux machines.</p>
+<p>If you downloaded a copy of the starter from this web page,
+temporarily put it in the proj directory of your cloned repo. Then, you
+should be able to unpack it with the following command:</p>
+<pre><code>$ tar xzvpf proj-starter.tgz</code></pre>
+<p>Once you start working on the project, be sure you don’t accidentally
+commit the starter to your repo. After you’ve successfully unpacked it,
+you may want to delete the starter from your proj directory, or move it
+out of your repo.</p>
+<pre><code>$ rm proj-starter.tgz</code></pre>
+<p>Instead of downloading the starter from this web page, if you’re
+working on one of the EOS Linux machines, you can unpack it from a
+shared copy that’s available on these systems. If you want to get
+started this way, you should be able to change directory to
+<code>proj</code> in your cloned repo and run the following command:</p>
+<pre><code>$ tar xzvpf /mnt/coe/workspace/csc/CSC230/proj/proj-starter.tgz</code></pre>
+<p>After the project was published, we discovered two problems with the
+system test script. For one, the naming of the system test script was
+inconsistent. I was expecting to call it <code>stest.sh</code>, but it
+was named <code>test.sh</code> in the starter and a few places in this
+document.<br />
+Also, the script was written to use a function called fail(), but I
+forgot to put a copy of that at the top of the script. Both of these
+problems have been fixed and the starter has been updated. If you
+already started on the project, you can download the <a
+href="proj-update.tgz">proj-update.tgz</a> and unpack it in your proj
+directory. It contains just the one corrected file.</p>
+<h2 id="submission-instructions">Submission Instructions</h2>
+<p>If you’ve set up your repository properly, pushing your changes to
+your assigned CSC230 repository should be all that’s required for
+submission. When you’re done, we’re expecting your repo to contain the
+following files in the proj directory. You can use the web interface on
+github.ncsu.edu to confirm that the right versions of all your files
+made it.</p>
+<ul>
+<li><code>ugrep.c</code> : the main source, mostly written by you.</li>
+<li><code>parse.c</code> : implementation file for the regular
+expression parser, extended by you</li>
+<li><code>parse.h</code> : header file for the regular expression
+parser, probably unchanged from the starter.</li>
+<li><code>pattern.c</code> : Object-oriented interface for representing
+and using regular expressions, extended by you</li>
+<li><code>pattern.h</code> : Header file for the pattern component,
+extended by you.</li>
+<li><code>Makefile</code> : a Makefile for the project, written by
+you.</li>
+<li><code>input-*.txt</code> : Input files for testing. The tests look
+for patterns in these, provided with the starter.</li>
+<li><code>expected-*.txt</code> : expected output to standard output,
+provied with the starter.</li>
+<li><code>stderrr-*.txt</code> : for the error test cases, this is the
+expected output to standard error, provied with the starter.</li>
+<li><code>stest.sh</code> : automated testing script, provided with the
+starter.</li>
+<li><code>.gitignore</code> : the new .gitignore file for this project,
+provided with the starter.</li>
+</ul>
+<h2 id="pushing-your-changes">Pushing your Changes</h2>
+<p>To submit your project, you’ll need to commit your changes to your
+cloned repo, then push them to the NCSU github. <a
+href="https://courses.ncsu.edu/csc230/common/proj/p2/p2.html">Project
+2</a> has more detailed instructions for doing this, but I’ve also
+summarized them here.</p>
+<p>Whenever you create a new file that needs to go into your repo, you
+need to stage it for the next commit using the <code>add</code> command.
+You should only need to add each file once. Afterward, you can get git
+to automatically commit changes to that file:</p>
+<pre><code>$ git add some-new-file</code></pre>
+<p>Then, before you commit, it’s a good idea to check to make sure your
+index has the right files staged:</p>
+<pre><code>$ git status</code></pre>
+<p>Once you’ve added any new files, you can use a command like the
+following to commit them, along with any changes to files that were
+already being tracked:</p>
+<pre><code>$ git commit -am &quot;&lt;meaningful message for future self&gt;&quot;</code></pre>
+<p>Remember, you haven’t really submitted anything until you push your
+changes up to the NCSU github:</p>
+<pre><code>$ unset SSH_ASKPASS # if needed
+$ git push</code></pre>
+<h2 id="checking-jenkins-feedback">Checking Jenkins Feedback</h2>
+<p>We’ll set up Jenkins jobs for each user. This will include a job to
+run the part-1 deadline, another job for the part2 deadline and a third
+job for the final project deadline. Checking Jenkins feedback is similar
+to the previous homeworks. Visit our Jenkins system at <a
+href="http://go.ncsu.edu/jenkins-csc230">http://go.ncsu.edu/jenkins-csc230</a>
+and you’ll see new build jobs for proj-unit and proj-system. Your job
+should automatically rebuild whenever you push a change to your github
+repo.</p>
+<p>Remember that you will need to be on campus or connected to campus
+VPN in order to see your Jenkins job.</p>
+<p><a name="outcomes"></p>
+<h2 id="learning-outcomes">Learning Outcomes</h2>
+<p>The syllabus lists a number of learning outcomes for this course.
+This assignment is intended to support several of theses:</p>
+<ul>
+<li><p>Compilation: implement C programs using the C standard library,
+with separately-compiled modules; explain the steps of compilation;
+identify and fix errors that happen during compilation and
+execution.</p></li>
+<li><p>Language: write, debug, and modify C programs using data types,
+control structures, operators, library utilities, and variables,
+including scope in a single function, across multiple functions, and
+across multiple modules.</p></li>
+<li><p>Memory and Representation: use functions and basic data
+structures involving arrays, structs, pointers, and function pointers;
+allocate and deallocate memory in C programs while avoiding memory leaks
+and dangling pointers.</p></li>
+<li><p>Tools: utilize software development tools to implement, test,
+build, and trace C programs including, build automation, version
+control, static analysis, and dynamic analysis tools.</p></li>
+<li><p>Security: describe and demonstrate how to avoid common
+programming errors that lead to security vulnerabilities, such as buffer
+overflows and injection attacks; describe security properties provided
+by cryptographic primitives (e.g., symmetric cryptography, asymmetric
+cryptography, and cryptographic hash functions).</p></li>
+</ul>
+</body>
+</html>
